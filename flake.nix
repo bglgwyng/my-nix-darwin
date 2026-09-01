@@ -11,6 +11,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zat.url = "github:bglgwyng/zat";
   };
 
   outputs =
@@ -19,6 +20,7 @@
       nix-darwin,
       nixpkgs,
       home-manager,
+      zat,
     }:
     let
       configuration =
@@ -45,21 +47,33 @@
 
           nix = {
             enable = true;
-            settings.experimental-features = [
-              "nix-command"
-              "flakes"
-            ];
-            registry = {
-              nixpkgs.flake = nixpkgs;
+            settings = {
+              experimental-features = [
+                "nix-command"
+                "flakes"
+              ];
+              substituters = [ "https://zed.cachix.org" ];
+              trusted-public-keys = [ "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU=" ];
+            };
+            registry.nixpkgs.to = {
+              type = "github";
+              owner = "NixOS";
+              repo = "nixpkgs-unstable";
+              rev = nixpkgs.rev;
             };
           };
 
-          nixpkgs.config.allowBroken = true;
+          nixpkgs.config = {
+            allowBroken = true;
+            allowUnfree = true;
+          };
 
           programs.direnv = {
             enable = true;
             nix-direnv.enable = true;
           };
+
+          security.pam.services.sudo_local.touchIdAuth = true;
 
           # Set Git commit hash for darwin-version.
           system.configurationRevision = self.rev or self.dirtyRev or null;
@@ -78,6 +92,7 @@
       darwinConfigurations.default = nix-darwin.lib.darwinSystem {
         modules = [
           configuration
+
           {
             users.users.bglgwyng = {
               name = "bglgwyng";
@@ -86,9 +101,16 @@
           }
           home-manager.darwinModules.home-manager
           {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.bglgwyng = ./modules/home.nix;
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              sharedModules = [
+                zat.homeManagerModules.default
+              ];
+              users.bglgwyng = ./modules/home.nix;
+              backupFileExtension = "bak";
+
+            };
 
             # Optionally, use home-manager.extraSpecialArgs to pass
             # arguments to home.nix

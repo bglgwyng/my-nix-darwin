@@ -9,5 +9,9 @@
   ];
   home-manager.users.bglgwyng.programs = {
     ghostty.settings.font-family = "Monoplex KR Nerd";
+    zed-editor.userSettings = {
+      ui_font_family = "Monoplex KR Nerd";
+      buffer_font_family = "Monoplex KR Nerd";
+    };
   };
 }
