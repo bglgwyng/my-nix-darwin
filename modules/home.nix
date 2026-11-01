@@ -48,7 +48,8 @@
 
   home.packages = [
     pkgs.btop
-    pkgs.azure-cli
+    pkgs.nix-init
+    pkgs.nixpkgs-review
   ];
 
   home.shellAliases = {
