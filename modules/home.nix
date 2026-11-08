@@ -18,6 +18,7 @@
         email = "bgl@gwyng.com";
       };
       settings.push.autoSetupRemote = true;
+      settings.init.defaultBranch = "main";
     };
     lazygit = {
       enable = true;
