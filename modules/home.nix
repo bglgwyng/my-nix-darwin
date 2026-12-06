@@ -67,16 +67,21 @@
     enable = true;
     enableDefaultConfig = false;
 
+    package = pkgs.openssh;
+
     settings = {
       "my-nixos" = {
         HostName = "gwyng.duckdns.org";
         User = "bglgwyng";
         SetEnv.TERM = "xterm-256color";
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
+        IdentitiesOnly = "yes";
       };
 
       "*" = {
         AddKeysToAgent = "yes";
-        IdentityFile = "~/.ssh/id_ed25519";
+        IgnoreUnknown = "UseKeychain";
+        # IdentityFile = "~/.ssh/id_mldsa44_ed25519";
         UseKeychain = "yes";
       };
     };
