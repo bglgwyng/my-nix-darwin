@@ -12,6 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zat.url = "github:bglgwyng/zat";
+    envs.url = "github:bglgwyng/envs";
   };
 
   outputs =
@@ -21,6 +22,7 @@
       nixpkgs,
       home-manager,
       zat,
+      envs,
     }:
     let
       configuration =
@@ -106,10 +108,10 @@
               useUserPackages = true;
               sharedModules = [
                 zat.homeManagerModules.default
+                envs.homeManagerModules.default
               ];
               users.bglgwyng = ./modules/home.nix;
               backupFileExtension = "bak";
-
             };
 
             # Optionally, use home-manager.extraSpecialArgs to pass

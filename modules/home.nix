@@ -6,7 +6,7 @@
   ];
 
   programs = {
-    opencode.enable = true;
+    use-env.enable = true;
     zat = {
       enable = true;
       codex.enable = true;
